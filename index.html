@@ -9,35 +9,37 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#090d1c,#17264a);
- color:white;
  min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
  padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#080d20,#173b69,#38245e);
 }
 .container{
  width:100%;
- max-width:650px;
- background:#151e35;
- padding:30px;
+ max-width:680px;
+ padding:28px;
+ background:#111c33;
+ border:1px solid #344665;
  border-radius:22px;
  box-shadow:0 15px 50px #0008;
  text-align:center;
 }
-h1{font-size:35px;margin:5px}
-.subtitle{color:#aab7d4;margin-bottom:25px}
+h1{font-size:36px;margin:5px}
+.subtitle{color:#b7c5df;margin-bottom:25px}
 .top{
  display:flex;
  justify-content:space-between;
- color:#cbd5ee;
  margin-bottom:12px;
+ color:#dce6fa;
+ font-weight:bold;
 }
 .progress{
  height:9px;
- background:#303c58;
+ background:#34425e;
  border-radius:20px;
  overflow:hidden;
  margin-bottom:25px;
@@ -45,22 +47,29 @@ h1{font-size:35px;margin:5px}
 .bar{
  height:100%;
  width:0%;
- background:#49e0b2;
+ background:#41e0b0;
  transition:.3s;
 }
 .logo-box{
- background:#f5f6fa;
+ height:240px;
+ background:#fff;
  border-radius:18px;
- height:220px;
  display:flex;
- align-items:center;
  justify-content:center;
- margin-bottom:25px;
+ align-items:center;
+ margin-bottom:24px;
+ position:relative;
 }
 .logo-box img{
- width:145px;
- height:145px;
+ width:170px;
+ height:170px;
  object-fit:contain;
+}
+.fallback{
+ color:#17264a;
+ font-size:90px;
+ font-weight:900;
+ display:none;
 }
 .question{font-size:21px;margin-bottom:20px}
 .answers{
@@ -78,33 +87,37 @@ button{
  transition:.2s;
 }
 .answer{
- background:#273653;
  color:white;
- border:1px solid #425174;
+ background:#263958;
+ border:1px solid #455b7c;
 }
 .answer:hover:not(:disabled){
- background:#3b527b;
+ background:#405982;
  transform:translateY(-2px);
 }
 button:disabled{cursor:default}
 .correct{background:#168b65!important}
 .wrong{background:#b63c4b!important}
 .primary{
- background:#49e0b2;
+ background:#41e0b0;
  color:#102039;
- margin-top:20px;
  width:100%;
+ margin-top:20px;
 }
 .secondary{
  background:#34435f;
  color:white;
- margin-top:12px;
  width:100%;
+ margin-top:12px;
 }
 #feedback{min-height:25px;margin-top:15px;font-weight:bold}
 #result{display:none}
-#quiz{display:block}
-.big-score{font-size:65px;color:#49e0b2;font-weight:bold;margin:15px}
+.big-score{
+ font-size:65px;
+ color:#41e0b0;
+ font-weight:bold;
+ margin:15px;
+}
 .review{
  text-align:left;
  background:#202e49;
@@ -114,7 +127,7 @@ button:disabled{cursor:default}
  font-size:14px;
 }
 @media(max-width:450px){
- .container{padding:20px}
+ .container{padding:18px}
  .answers{grid-template-columns:1fr}
  h1{font-size:29px}
 }
@@ -123,63 +136,73 @@ button:disabled{cursor:default}
 <body>
 
 <div class="container">
- <div id="quiz">
-  <h1>🎯 LOGO LAB</h1>
-  <p class="subtitle">Only true logo experts can score 20/20!</p>
 
-  <div class="top">
-   <span id="counter">Question 1/20</span>
-   <span id="score">Score: 0</span>
-  </div>
+<div id="quiz">
+ <h1>🎯 LOGO LAB</h1>
+ <p class="subtitle">Indian + International Logo Challenge!</p>
 
-  <div class="progress"><div class="bar" id="bar"></div></div>
-
-  <div class="logo-box">
-   <img id="logo" alt="Mystery brand logo">
-  </div>
-
-  <div class="question">Which brand does this logo belong to?</div>
-  <div class="answers" id="answers"></div>
-  <div id="feedback"></div>
-  <button class="primary" id="next" style="display:none" onclick="nextQuestion()">Next Question →</button>
+ <div class="top">
+  <span id="counter">Question 1/20</span>
+  <span id="score">Score: 0</span>
  </div>
 
- <div id="result">
-  <h1>🏆 QUIZ COMPLETED!</h1>
-  <p class="subtitle">Here is your final result</p>
-  <div class="big-score" id="finalScore">0/20</div>
-  <h2 id="message"></h2>
-  <p id="percentage"></p>
-  <h3>Answer Review</h3>
-  <div id="review"></div>
-  <button class="primary" onclick="shareResult()">📤 Share Result</button>
-  <button class="secondary" onclick="downloadResult()">⬇ Download Result</button>
-  <button class="secondary" onclick="restart()">🔄 Play Again</button>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+
+ <div class="logo-box">
+  <img id="logo" alt="Mystery brand logo">
+  <div class="fallback" id="fallback">?</div>
  </div>
+
+ <div class="question">Which brand does this logo belong to?</div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback"></div>
+
+ <button class="primary" id="next" style="display:none" onclick="nextQuestion()">
+  Next Question →
+ </button>
+</div>
+
+<div id="result">
+ <h1>🏆 QUIZ COMPLETED!</h1>
+ <p class="subtitle">Here is your final result</p>
+
+ <div class="big-score" id="finalScore">0/20</div>
+ <h2 id="message"></h2>
+ <p id="percentage"></p>
+
+ <h3>Answer Review</h3>
+ <div id="review"></div>
+
+ <button class="primary" onclick="shareResult()">📤 Share Result</button>
+ <button class="secondary" onclick="downloadResult()">⬇ Download Result</button>
+ <button class="secondary" onclick="restart()">🔄 Play Again</button>
+</div>
+
 </div>
 
 <script>
 const questions = [
- {name:"Asana",slug:"asana",options:["Asana","Trello","Slack","Notion"]},
- {name:"Figma",slug:"figma",options:["Canva","Figma","Sketch","Adobe"]},
- {name:"GitLab",slug:"gitlab",options:["GitHub","GitLab","Bitbucket","Docker"]},
- {name:"Duolingo",slug:"duolingo",options:["Snapchat","Duolingo","Discord","Reddit"]},
- {name:"Pinterest",slug:"pinterest",options:["Pinterest","Tumblr","Medium","Quora"]},
- {name:"Slack",slug:"slack",options:["Microsoft Teams","Zoom","Slack","Twitch"]},
- {name:"Notion",slug:"notion",options:["Dropbox","Notion","Evernote","OneNote"]},
- {name:"Dropbox",slug:"dropbox",options:["Google Drive","Dropbox","Box","OneDrive"]},
- {name:"Spotify",slug:"spotify",options:["SoundCloud","Spotify","Deezer","Tidal"]},
- {name:"Firefox",slug:"firefox",options:["Chrome","Opera","Firefox","Brave"]},
- {name:"Blender",slug:"blender",options:["Unity","Blender","Unreal Engine","Godot"]},
- {name:"Twitch",slug:"twitch",options:["Kick","YouTube","Twitch","Dailymotion"]},
- {name:"Xiaomi",slug:"xiaomi",options:["Oppo","Vivo","Xiaomi","OnePlus"]},
- {name:"Nintendo",slug:"nintendo",options:["Sega","Nintendo","Atari","PlayStation"]},
- {name:"Puma",slug:"puma",options:["Nike","Puma","Adidas","Reebok"]},
- {name:"Lacoste",slug:"lacoste",options:["Lacoste","Tommy Hilfiger","Ralph Lauren","Fred Perry"]},
- {name:"Maserati",slug:"maserati",options:["Ferrari","Maserati","Bugatti","Lamborghini"]},
- {name:"Toblerone",slug:"toblerone",options:["KitKat","Toblerone","Ferrero Rocher","Milka"]},
- {name:"Michelin",slug:"michelin",options:["Goodyear","Bridgestone","Michelin","Pirelli"]},
- {name:"Unilever",slug:"unilever",options:["Procter & Gamble","Nestlé","Unilever","Colgate-Palmolive"]}
+ {name:"boAt",domain:"boat-lifestyle.com",options:["boAt","Noise","Fire-Boltt","Boult"]},
+ {name:"MakeMyTrip",domain:"makemytrip.com",options:["Yatra","MakeMyTrip","Goibibo","Cleartrip"]},
+ {name:"Nykaa",domain:"nykaa.com",options:["Myntra","Purplle","Nykaa","Meesho"]},
+ {name:"Ather Energy",domain:"atherenergy.com",options:["Ola Electric","TVS","Ather Energy","Bajaj"]},
+ {name:"Policybazaar",domain:"policybazaar.com",options:["Policybazaar","Paisabazaar","Coverfox","ACKO"]},
+ {name:"Lenskart",domain:"lenskart.com",options:["Titan Eye+","Lenskart","Specsmakers","John Jacobs"]},
+ {name:"BookMyShow",domain:"bookmyshow.com",options:["Paytm Movies","PVR","BookMyShow","INOX"]},
+ {name:"Mamaearth",domain:"mamaearth.in",options:["Mamaearth","Minimalist","Plum","WOW Skin Science"]},
+ {name:"BigBasket",domain:"bigbasket.com",options:["Blinkit","BigBasket","Zepto","JioMart"]},
+
+ {name:"Discord",domain:"discord.com",options:["Discord","Telegram","Reddit","Skype"]},
+ {name:"Duolingo",domain:"duolingo.com",options:["Khan Academy","Duolingo","Babbel","Busuu"]},
+ {name:"Canva",domain:"canva.com",options:["Adobe","Canva","Figma","VistaCreate"]},
+ {name:"Spotify",domain:"spotify.com",options:["Apple Music","Spotify","SoundCloud","Deezer"]},
+ {name:"Pinterest",domain:"pinterest.com",options:["Tumblr","Pinterest","Reddit","Quora"]},
+ {name:"Lamborghini",domain:"lamborghini.com",options:["Ferrari","Porsche","Lamborghini","Bugatti"]},
+ {name:"Mastercard",domain:"mastercard.com",options:["Visa","Mastercard","PayPal","American Express"]},
+ {name:"FedEx",domain:"fedex.com",options:["DHL","UPS","FedEx","Aramex"]},
+ {name:"Mozilla Firefox",domain:"mozilla.org",options:["Chrome","Firefox","Opera","Brave"]},
+ {name:"Zara",domain:"zara.com",options:["H&M","Zara","Uniqlo","Gucci"]},
+ {name:"LEGO",domain:"lego.com",options:["Playmobil","LEGO","Mattel","Hasbro"]}
 ];
 
 let game=[];
@@ -189,7 +212,12 @@ let history=[];
 let answered=false;
 
 function shuffle(arr){
- return [...arr].sort(()=>Math.random()-.5);
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
 }
 
 function startGame(){
@@ -205,21 +233,35 @@ function startGame(){
 function showQuestion(){
  answered=false;
  const q=game[index];
- document.getElementById("counter").textContent=`Question ${index+1}/20`;
- document.getElementById("score").textContent=`Score: ${points}`;
- document.getElementById("bar").style.width=`${index/20*100}%`;
+
+ document.getElementById("counter").textContent=
+ `Question ${index+1}/20`;
+ document.getElementById("score").textContent=
+ `Score: ${points}`;
+ document.getElementById("bar").style.width=
+ `${index/20*100}%`;
  document.getElementById("feedback").textContent="";
  document.getElementById("next").style.display="none";
 
  const img=document.getElementById("logo");
- img.src=`https://cdn.simpleicons.org/${q.slug}`;
- img.alt="Mystery logo";
+ const fallback=document.getElementById("fallback");
 
- const options=shuffle(q.options);
+ img.style.display="block";
+ fallback.style.display="none";
+ fallback.textContent=q.name.charAt(0).toUpperCase();
+
+ img.onerror=function(){
+  img.style.display="none";
+  fallback.style.display="block";
+ };
+
+ img.src="https://www.google.com/s2/favicons?domain="+
+ encodeURIComponent(q.domain)+"&sz=256";
+
  const area=document.getElementById("answers");
  area.innerHTML="";
 
- options.forEach(option=>{
+ shuffle(q.options).forEach(option=>{
   const btn=document.createElement("button");
   btn.className="answer";
   btn.textContent=option;
@@ -234,6 +276,7 @@ function checkAnswer(choice,button){
 
  const q=game[index];
  const correct=choice===q.name;
+
  if(correct)points++;
 
  history.push({
@@ -244,20 +287,26 @@ function checkAnswer(choice,button){
 
  document.querySelectorAll(".answer").forEach(btn=>{
   btn.disabled=true;
-  if(btn.textContent===q.name)btn.classList.add("correct");
-  else if(btn===button&&!correct)btn.classList.add("wrong");
+  if(btn.textContent===q.name){
+   btn.classList.add("correct");
+  }else if(btn===button&&!correct){
+   btn.classList.add("wrong");
+  }
  });
 
- document.getElementById("score").textContent=`Score: ${points}`;
- document.getElementById("feedback").textContent=
- correct?"✅ Correct! +1 point":"❌ Incorrect! Answer: "+q.name;
+ document.getElementById("score").textContent="Score: "+points;
 
- document.getElementById("feedback").style.color=
- correct?"#49e0b2":"#ff7885";
+ const feedback=document.getElementById("feedback");
+ feedback.textContent=correct?
+ "✅ Correct! +1 point":
+ "❌ Incorrect! Correct answer: "+q.name;
 
- document.getElementById("next").style.display="block";
- document.getElementById("next").textContent=
- index===19?"See Final Result 🏆":"Next Question →";
+ feedback.style.color=correct?"#41e0b0":"#ff7885";
+
+ const next=document.getElementById("next");
+ next.style.display="block";
+ next.textContent=index===19?
+ "See Final Result 🏆":"Next Question →";
 }
 
 function nextQuestion(){
@@ -270,15 +319,17 @@ function nextQuestion(){
 function showResult(){
  document.getElementById("quiz").style.display="none";
  document.getElementById("result").style.display="block";
+
  document.getElementById("finalScore").textContent=points+"/20";
  document.getElementById("percentage").textContent=
- `You scored ${points*5}%`;
+ "You scored "+(points*5)+"%";
 
  let msg="Keep practising!";
  if(points===20)msg="🔥 PERFECT SCORE! Logo Legend!";
- else if(points>=16)msg="🏆 Amazing! You are a Logo Master!";
+ else if(points>=16)msg="🏆 Amazing! Logo Master!";
  else if(points>=11)msg="👏 Great job!";
  else if(points>=6)msg="👍 Not bad! Try again!";
+
  document.getElementById("message").textContent=msg;
 
  document.getElementById("review").innerHTML=
@@ -287,13 +338,21 @@ function showResult(){
  ${i+1}. <b>${h.question}</b><br>
  Your answer: ${h.chosen}<br>
  ${h.correct?"✅ Correct":"❌ Incorrect"}
- </div>`).join("");
+ </div>
+ `).join("");
+
  document.getElementById("bar").style.width="100%";
 }
 
 function resultText(){
- return `LOGO LAB RESULT\nScore: ${points}/20\nPercentage: ${points*5}%\n\n`+
- history.map((h,i)=>`${i+1}. ${h.question} - ${h.correct?"Correct":"Incorrect"} (Your answer: ${h.chosen})`).join("\n");
+ return "LOGO LAB RESULT\n"+
+ "Score: "+points+"/20\n"+
+ "Percentage: "+(points*5)+"%\n\n"+
+ history.map((h,i)=>
+ (i+1)+". "+h.question+" - "+
+ (h.correct?"Correct":"Incorrect")+
+ " (Your answer: "+h.chosen+")"
+ ).join("\n");
 }
 
 async function shareResult(){
@@ -301,6 +360,7 @@ async function shareResult(){
   title:"My Logo Lab Score",
   text:resultText()
  };
+
  if(navigator.share){
   try{await navigator.share(data);}
   catch(e){}
@@ -330,5 +390,8 @@ function restart(){
 
 startGame();
 </script>
+
 </body>
 </html>
+
+
